@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -34,11 +34,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 76px;
       overflow-x: hidden;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -70,22 +69,11 @@
       display: grid;
       place-items: center;
     }
-    .nav-btn:active { background: var(--border); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .date-info {
-      text-align: center;
-      flex: 1;
-    }
-    .date-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-    }
-    .date-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 2px 0 0;
-    }
+    .date-info { text-align: center; flex: 1; }
+    .date-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .date-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
 
     .progress-wrap {
       display: flex;
@@ -110,11 +98,10 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-      min-width: 58px;
+      min-width: 64px;
       text-align: right;
     }
 
-    /* Filters */
     .filters {
       display: flex;
       gap: 6px;
@@ -140,7 +127,6 @@
       border-color: var(--text);
     }
 
-    /* Task list */
     main {
       max-width: 640px;
       margin: 0 auto;
@@ -155,11 +141,7 @@
       margin: 0 0 10px;
     }
 
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
 
     .card {
       background: var(--surface);
@@ -170,14 +152,9 @@
       align-items: flex-start;
       gap: 10px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-      transition: opacity 0.2s ease, transform 0.15s ease;
     }
-    .card.done {
-      opacity: 0.58;
-    }
-    .card.done .card-title {
-      text-decoration: line-through;
-    }
+    .card.done { opacity: 0.58; }
+    .card.done .card-title { text-decoration: line-through; }
 
     .check-btn {
       width: 24px;
@@ -194,15 +171,9 @@
       font-size: 14px;
       font-weight: 800;
     }
-    .card.done .check-btn {
-      background: var(--fit);
-      border-color: var(--fit);
-    }
+    .card.done .check-btn { background: var(--fit); border-color: var(--fit); }
 
-    .card-body {
-      flex: 1;
-      cursor: pointer;
-    }
+    .card-body { flex: 1; cursor: pointer; }
     .card-meta {
       display: flex;
       align-items: center;
@@ -210,11 +181,7 @@
       margin-bottom: 4px;
       flex-wrap: wrap;
     }
-    .time {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-    }
+    .time { font-size: 12px; font-weight: 700; color: var(--primary); }
     .badge {
       font-size: 10px;
       font-weight: 700;
@@ -230,26 +197,24 @@
     .b-work { background: var(--work-bg); color: var(--work); }
     .b-free { background: var(--free-bg); color: var(--free); }
 
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0 0 3px;
-    }
-    .card-summary {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.35;
-    }
+    .card-title { font-size: 14px; font-weight: 700; margin: 0 0 3px; }
+    .card-summary { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.35; }
 
-    .empty {
+    .empty, .error-box {
       text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      font-size: 14px;
+      padding: 24px 16px;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+    }
+    .empty { color: var(--muted); }
+    .error-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      text-align: left;
+      white-space: pre-wrap;
     }
 
-    /* Quick Jump */
     .quick-bar {
       position: fixed;
       bottom: 12px;
@@ -257,8 +222,8 @@
       transform: translateX(-50%);
       display: flex;
       gap: 8px;
-      background: rgba(17, 24, 39, 0.92);
-      padding: 8px 12px;
+      background: rgba(17, 24, 39, 0.94);
+      padding: 8px 14px;
       border-radius: 99px;
       z-index: 25;
       box-shadow: 0 6px 20px rgba(0,0,0,0.18);
@@ -273,7 +238,6 @@
       cursor: pointer;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -292,11 +256,6 @@
       padding: 18px 16px 26px;
       max-height: 82vh;
       overflow-y: auto;
-      animation: slideUp 0.2s ease;
-    }
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
     }
     .modal-header {
       display: flex;
@@ -331,11 +290,7 @@
       font-size: 12.5px;
       margin-bottom: 14px;
     }
-    .links-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .links-box { display: flex; flex-direction: column; gap: 8px; }
     .ext-link {
       display: block;
       text-decoration: none;
@@ -350,12 +305,11 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="top-bar">
       <button class="nav-btn" id="prevBtn" aria-label="Dia anterior">‹</button>
       <div class="date-info">
-        <p class="date-title" id="dateTitle">Carregando...</p>
+        <p class="date-title" id="dateTitle">A carregar...</p>
         <p class="date-sub" id="dateSub">Semana 1</p>
       </div>
       <button class="nav-btn" id="nextBtn" aria-label="Próximo dia">›</button>
@@ -402,81 +356,335 @@
   </div>
 
   <script>
-    // Período: 28/12/2026 a 28/03/2027 (91 dias)
-    const START_DATE = new Date(2026, 11, 28);
-    const TOTAL_DAYS = 91;
-    const WEEKDAYS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
-    const MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+    (function () {
+      const listEl = document.getElementById("taskList");
 
-    // Treino físico por semana (Semana 4 = 28/12/2026, até Semana 12 = 22/02/2027; depois manutenção)
-    const WORKOUTS = {
-      0: { phase: "Semana 4 (Base - Leve)", days: [
-        ["Descanso ou bike leve", "Descanso total ou bike ergométrica leve de 30 min."],
-        ["Corrida intervalada (leve)", "4x400m a 5:30/km (semana leve).\nAquecimento 10 min (trote leve + mobilidade) e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
-        ["Força: empurrar e puxar (leve)", "Carga leve, 2 séries:\n• Puxada alta 2x10\n• Supino reto 2x10\n• Remada com halteres 2x10\n• Rosca Scott 2x12\n• Tríceps na polia 2x12\nBarras: 4x1 negativa (leve)."],
-        ["Força: pernas (leve)", "Carga leve, 2 séries:\n• Agachamento com halteres 2x12\n• Afundo 2x10\n• Extensora 2x15\n• Flexora 2x12\n• Panturrilha 2x15\nBike leve 20 min."],
-        ["Corrida de ritmo + flexões (leve)", "12 min a 6:00/km (semana leve).\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 4x15 (~70% do máximo)."],
-        ["Força completa (leve)", "2 séries:\n• Puxada alta 2x10\n• Press de peito 2x10\n• Desenvolvimento com halteres 2x10\n• Agachamento 2x10\n• Prancha 2x30s\nBarras: 2x1 (leve)."],
-        ["Corrida longa (leve)", "5km tranquilo a 6:20/km, ritmo confortável (dá para conversar).\nTermine com mobilidade 10 min."]
-      ]},
-      1: { phase: "Semana 5 (Construção)", days: [
-        ["Descanso ou bike leve", "Descanso total ou bike ergométrica leve de 30 min."],
-        ["Corrida intervalada", "5x600m a 5:00/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
-        ["Força: empurrar e puxar", "Puxada alta 4x8-10; supino reto 4x8; supino inclinado 3x10; remada com halteres 4x10; rosca Scott 3x12; tríceps na polia 3x12.\nBarras: 5x2."],
-        ["Força: pernas", "Agachamento com halteres 4x10; afundo 3x10 por perna; stiff com halteres 3x12; extensora 3x12; flexora 3x12; panturrilha 4x15.\nBike leve 20 min."],
-        ["Corrida de ritmo + flexões", "20 min a 5:35/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 5x20 (~70% do máximo)."],
-        ["Força completa", "Puxada alta 4x8; press de peito 3x10; desenvolvimento com halteres 3x10; agachamento 3x10; prancha 3x50s.\nBarras: 3x2."],
-        ["Corrida longa", "7km a 6:10/km, ritmo confortável.\nTermine com mobilidade 10 min."]
-      ]},
-      2: { phase: "Semana 6 (Construção)", days: [
-        ["Descanso ou bike leve", "Descanso total ou bike ergométrica leve de 30 min."],
-        ["Corrida intervalada", "5x600m a 4:55/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
-        ["Força: empurrar e puxar", "Puxada alta 4x8-10; supino reto 4x8; supino inclinado 3x10; remada com halteres 4x10; rosca Scott 3x12; tríceps na polia 3x12.\nBarras: 6x2."],
-        ["Força: pernas", "Agachamento com halteres 4x10; afundo 3x10 por perna; stiff com halteres 3x12; extensora 3x12; flexora 3x12; panturrilha 4x15.\nBike leve 20 min."],
-        ["Corrida de ritmo + flexões", "20 min a 5:25/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 5x22 (~70% do máximo)."],
-        ["Força completa", "Puxada alta 4x8; press de peito 3x10; desenvolvimento com halteres 3x10; agachamento 3x10; prancha 3x50s.\nBarras: 4x2."],
-        ["Corrida longa", "7km a 6:05/km, ritmo confortável.\nTermine com mobilidade 10 min."]
-      ]},
-      3: { phase: "Semana 7 (Construção)", days: [
-        ["Descanso ou bike leve", "Descanso total ou bike ergométrica leve de 30 min."],
-        ["Corrida intervalada", "4x800m a 4:55/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
-        ["Força: empurrar e puxar", "Puxada alta 4x8-10; supino reto 4x8; supino inclinado 3x10; remada com halteres 4x10; rosca Scott 3x12; tríceps na polia 3x12.\nBarras: 5x3."],
-        ["Força: pernas", "Agachamento com halteres 4x10; afundo 3x10 por perna; stiff com halteres 3x12; extensora 3x12; flexora 3x12; panturrilha 4x15.\nBike leve 20 min."],
-        ["Corrida de ritmo + flexões", "22 min a 5:15/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 5x25 (~70% do máximo)."],
-        ["Força completa", "Puxada alta 4x8; press de peito 3x10; desenvolvimento com halteres 3x10; agachamento 3x10; prancha 3x50s.\nBarras: 3x3."],
-        ["Corrida longa", "8km a 6:05/km, ritmo confortável.\nTermine com mobilidade 10 min."]
-      ]},
-      4: { phase: "Semana 8 (Construção - Leve)", days: [
-        ["Descanso ou bike leve", "Descanso total ou bike ergométrica leve de 30 min."],
-        ["Corrida intervalada (leve)", "3x600m a 5:10/km (semana leve).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
-        ["Força: empurrar e puxar (leve)", "Carga leve, 2 séries:\n• Puxada alta 2x10\n• Supino reto 2x10\n• Remada com halteres 2x10\n• Rosca Scott 2x12\n• Tríceps na polia 2x12\nBarras: 4x2 (leve)."],
-        ["Força: pernas (leve)", "Carga leve, 2 séries:\n• Agachamento com halteres 2x12\n• Afundo 2x10\n• Extensora 2x15\n• Flexora 2x12\n• Panturrilha 2x15\nBike leve 20 min."],
-        ["Corrida de ritmo + Teste flexões", "Leve: 3km a 5:15/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: Teste flexões 4x20 (~70% do máximo)."],
-        ["Força completa (leve)", "2 séries:\n• Puxada alta 2x10\n• Press de peito 2x10\n• Desenvolvimento com halteres 2x10\n• Agachamento 2x10\n• Prancha 2x30s\nBarras: 2x2 (leve)."],
-        ["Corrida longa (leve)", "5km tranquilo a 6:20/km.\nTermine com mobilidade 10 min."]
-      ]},
-      5: { phase: "Semana 9 (Específica)", days: [
-        ["Descanso ou bike leve", "Descanso total ou bike ergométrica leve de 30 min."],
-        ["Corrida intervalada", "4x1km a 4:50/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
-        ["Força: empurrar e puxar", "Puxada alta 5x6-8; supino reto 4x6-8; supino inclinado 3x8; remada com halteres 4x8; rosca Scott 3x10; tríceps na polia 3x10.\nBarras: 5x4."],
-        ["Força: pernas", "Agachamento com halteres 4x8; afundo 3x8 por perna; stiff com halteres 3x10; extensora 3x10; flexora 3x10; panturrilha 4x12.\nBike leve 20 min."],
-        ["Corrida de ritmo + flexões", "25 min a 5:00/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 4x30 (~70% do máximo)."],
-        ["Força completa", "Puxada alta 5x6-8 (pegada pronada, mais pesada); press de peito 3x8; desenvolvimento com halteres 3x8; agachamento 3x8; prancha 3x60s.\nBarras: 3x4."],
-        ["Corrida longa", "8km a 6:00/km, ritmo confortável.\nTermine com mobilidade 10 min."]
-      ]},
-      6: { phase: "Semana 10 (Específica)", days: [
-        ["Descanso ou bike leve", "Descanso total ou bike ergométrica leve de 30 min."],
-        ["Corrida intervalada", "4x1km a 4:40/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
-        ["Força: empurrar e puxar", "Puxada alta 5x6-8; supino reto 4x6-8; supino inclinado 3x8; remada com halteres 4x8; rosca Scott 3x10; tríceps na polia 3x10.\nBarras: 5x5."],
-        ["Força: pernas", "Agachamento com halteres 4x8; afundo 3x8 por perna; stiff com halteres 3x10; extensora 3x10; flexora 3x10; panturrilha 4x12.\nBike leve 20 min."],
-        ["Corrida de ritmo + flexões", "25 min a 4:50/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 4x35 (~70% do máximo)."],
-        ["Força completa", "Puxada alta 5x6-8 (pegada pronada, mais pesada); press de peito 3x8; desenvolvimento com halteres 3x8; agachamento 3x8; prancha 3x60s.\nBarras: 3x5."],
-        ["Corrida longa", "8km a 5:55/km, ritmo confortável.\nTermine com mobilidade 10 min."]
-      ]},
-      7: { phase: "Semana 11 (Específica)", days: [
-        ["Descanso ou bike leve", "Descanso total ou bike ergométrica leve de 30 min."],
-        ["Corrida intervalada", "3x1,5km a 4:35/km (3 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
-        ["Força: empurrar e puxar", "Puxada alta 5x6-8; supino reto 4x6-8; supino inclinado 3x8; remada com halteres 4x8; rosca Scott 3x10; tríceps na polia 3x10.\nBarras: 4x6."],
-        ["Força: pernas (leve)", "Pernas leves para a corrida: agachamento com halteres 3x8; extensora 2x12; flexora 2x12; panturrilha 3x12.\nBike leve 20 min."],
-        ["Corrida de ritmo + flexões", "20 min a 4:40/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 3x40 (~70% do máximo)."],
-        ["Força completa", "Puxada
+      function showError(err) {
+        document.getElementById("dateTitle").textContent = "Erro ao iniciar";
+        listEl.innerHTML = `<div class="error-box">Não foi possível carregar o planner:\n${String(err && err.stack ? err.stack : err)}</div>`;
+      }
+
+      window.addEventListener("error", e => showError(e.error || e.message));
+
+      try {
+        const START_DATE = new Date(2026, 11, 28);
+        const TOTAL_DAYS = 91;
+        const WEEKDAYS = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+        const MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+        const WORKOUTS = {
+          0: { phase: "Semana 4 (Base - Leve)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada (leve)", "4x400m a 5:30/km (semana leve).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar (leve)", "Carga leve, 2 séries: puxada alta 2x10; supino reto 2x10; remada com halteres 2x10; rosca Scott 2x12; tríceps na polia 2x12.\nBarras: 4x1 negativa (leve)."],
+            ["Força: pernas (leve)", "Carga leve, 2 séries: agachamento com halteres 2x12; afundo 2x10; extensora 2x15; flexora 2x12; panturrilha 2x15.\nBike leve 20 min."],
+            ["Corrida de ritmo + flexões (leve)", "12 min a 6:00/km (semana leve).\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 4x15 (~70% do máximo)."],
+            ["Força completa (leve)", "2 séries: puxada alta 2x10; press de peito 2x10; desenvolvimento com halteres 2x10; agachamento 2x10; prancha 2x30s.\nBarras: 2x1 (leve)."],
+            ["Corrida longa (leve)", "5km tranquilo a 6:20/km, ritmo confortável.\nTermine com mobilidade 10 min."]
+          ]},
+          1: { phase: "Semana 5 (Construção)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada", "5x600m a 5:00/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar", "Puxada alta 4x8-10; supino reto 4x8; supino inclinado 3x10; remada com halteres 4x10; rosca Scott 3x12; tríceps na polia 3x12.\nBarras: 5x2."],
+            ["Força: pernas", "Agachamento com halteres 4x10; afundo 3x10 por perna; stiff com halteres 3x12; extensora 3x12; flexora 3x12; panturrilha 4x15.\nBike leve 20 min."],
+            ["Corrida de ritmo + flexões", "20 min a 5:35/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 5x20 (~70% do máximo)."],
+            ["Força completa", "Puxada alta 4x8; press de peito 3x10; desenvolvimento com halteres 3x10; agachamento 3x10; prancha 3x50s.\nBarras: 3x2."],
+            ["Corrida longa", "7km a 6:10/km, ritmo confortável.\nTermine com mobilidade 10 min."]
+          ]},
+          2: { phase: "Semana 6 (Construção)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada", "5x600m a 4:55/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar", "Puxada alta 4x8-10; supino reto 4x8; supino inclinado 3x10; remada com halteres 4x10; rosca Scott 3x12; tríceps na polia 3x12.\nBarras: 6x2."],
+            ["Força: pernas", "Agachamento com halteres 4x10; afundo 3x10 por perna; stiff com halteres 3x12; extensora 3x12; flexora 3x12; panturrilha 4x15.\nBike leve 20 min."],
+            ["Corrida de ritmo + flexões", "20 min a 5:25/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 5x22 (~70% do máximo)."],
+            ["Força completa", "Puxada alta 4x8; press de peito 3x10; desenvolvimento com halteres 3x10; agachamento 3x10; prancha 3x50s.\nBarras: 4x2."],
+            ["Corrida longa", "7km a 6:05/km, ritmo confortável.\nTermine com mobilidade 10 min."]
+          ]},
+          3: { phase: "Semana 7 (Construção)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada", "4x800m a 4:55/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar", "Puxada alta 4x8-10; supino reto 4x8; supino inclinado 3x10; remada com halteres 4x10; rosca Scott 3x12; tríceps na polia 3x12.\nBarras: 5x3."],
+            ["Força: pernas", "Agachamento com halteres 4x10; afundo 3x10 por perna; stiff com halteres 3x12; extensora 3x12; flexora 3x12; panturrilha 4x15.\nBike leve 20 min."],
+            ["Corrida de ritmo + flexões", "22 min a 5:15/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 5x25 (~70% do máximo)."],
+            ["Força completa", "Puxada alta 4x8; press de peito 3x10; desenvolvimento com halteres 3x10; agachamento 3x10; prancha 3x50s.\nBarras: 3x3."],
+            ["Corrida longa", "8km a 6:05/km, ritmo confortável.\nTermine com mobilidade 10 min."]
+          ]},
+          4: { phase: "Semana 8 (Construção - Leve)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada (leve)", "3x600m a 5:10/km (semana leve).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar (leve)", "Carga leve, 2 séries: puxada alta 2x10; supino reto 2x10; remada com halteres 2x10; rosca Scott 2x12; tríceps na polia 2x12.\nBarras: 4x2 (leve)."],
+            ["Força: pernas (leve)", "Carga leve, 2 séries: agachamento com halteres 2x12; afundo 2x10; extensora 2x15; flexora 2x12; panturrilha 2x15.\nBike leve 20 min."],
+            ["Corrida de ritmo + Teste flexões", "Leve: 3km a 5:15/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: Teste flexões 4x20 (~70% do máximo)."],
+            ["Força completa (leve)", "2 séries: puxada alta 2x10; press de peito 2x10; desenvolvimento com halteres 2x10; agachamento 2x10; prancha 2x30s.\nBarras: 2x2 (leve)."],
+            ["Corrida longa (leve)", "5km tranquilo a 6:20/km.\nTermine com mobilidade 10 min."]
+          ]},
+          5: { phase: "Semana 9 (Específica)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada", "4x1km a 4:50/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar", "Puxada alta 5x6-8; supino reto 4x6-8; supino inclinado 3x8; remada com halteres 4x8; rosca Scott 3x10; tríceps na polia 3x10.\nBarras: 5x4."],
+            ["Força: pernas", "Agachamento com halteres 4x8; afundo 3x8 por perna; stiff com halteres 3x10; extensora 3x10; flexora 3x10; panturrilha 4x12.\nBike leve 20 min."],
+            ["Corrida de ritmo + flexões", "25 min a 5:00/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 4x30 (~70% do máximo)."],
+            ["Força completa", "Puxada alta 5x6-8 (pegada pronada); press de peito 3x8; desenvolvimento com halteres 3x8; agachamento 3x8; prancha 3x60s.\nBarras: 3x4."],
+            ["Corrida longa", "8km a 6:00/km, ritmo confortável.\nTermine com mobilidade 10 min."]
+          ]},
+          6: { phase: "Semana 10 (Específica)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada", "4x1km a 4:40/km (2 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar", "Puxada alta 5x6-8; supino reto 4x6-8; supino inclinado 3x8; remada com halteres 4x8; rosca Scott 3x10; tríceps na polia 3x10.\nBarras: 5x5."],
+            ["Força: pernas", "Agachamento com halteres 4x8; afundo 3x8 por perna; stiff com halteres 3x10; extensora 3x10; flexora 3x10; panturrilha 4x12.\nBike leve 20 min."],
+            ["Corrida de ritmo + flexões", "25 min a 4:50/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 4x35 (~70% do máximo)."],
+            ["Força completa", "Puxada alta 5x6-8 (pegada pronada); press de peito 3x8; desenvolvimento com halteres 3x8; agachamento 3x8; prancha 3x60s.\nBarras: 3x5."],
+            ["Corrida longa", "8km a 5:55/km, ritmo confortável.\nTermine com mobilidade 10 min."]
+          ]},
+          7: { phase: "Semana 11 (Específica)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada", "3x1,5km a 4:35/km (3 min de trote).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar", "Puxada alta 5x6-8; supino reto 4x6-8; supino inclinado 3x8; remada com halteres 4x8; rosca Scott 3x10; tríceps na polia 3x10.\nBarras: 4x6."],
+            ["Força: pernas (leve)", "Pernas leves para a corrida: agachamento com halteres 3x8; extensora 2x12; flexora 2x12; panturrilha 3x12.\nBike leve 20 min."],
+            ["Corrida de ritmo + flexões", "20 min a 4:40/km.\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 3x40 (~70% do máximo)."],
+            ["Força completa", "Puxada alta 5x6-8 (pegada pronada); press de peito 3x8; desenvolvimento com halteres 3x8; agachamento 3x8; prancha 3x60s.\nBarras: 3x5."],
+            ["Corrida longa", "6km a 5:50/km, ritmo confortável.\nTermine com mobilidade 10 min."]
+          ]},
+          8: { phase: "Semana 12 (Específica - Teste)", days: [
+            ["Descanso ou bike leve", "Descanso total ou bicicleta ergométrica leve de 30 min."],
+            ["Corrida intervalada (leve)", "4x400m a 4:50/km (leve, soltar as pernas).\nAquecimento 10 min e desaquecimento 10 min.\nFinalize com prancha 3x40s."],
+            ["Força: empurrar e puxar (leve)", "Leve: puxada alta 3x8; supino reto 3x8; rosca Scott 2x10; tríceps na polia 2x10.\nBarras: 3x3 (leve, poupar para o teste)."],
+            ["Força: pernas (leve)", "Pernas leves para a corrida: agachamento com halteres 3x8; extensora 2x12; flexora 2x12; panturrilha 3x12.\nBike leve 20 min."],
+            ["Corrida de ritmo + flexões (leve)", "15 min a 4:45/km (leve).\nAquecimento 10 min e desaquecimento 10 min.\nDepois: flexões 2x20 (leve)."],
+            ["Descanso pré-teste", "Descanso total ou caminhada leve de 20 min. Hidrate-se e durma bem."],
+            ["TESTE FINAL", "5km o mais próximo possível de 4:30/km. Depois: máximo de flexões (meta 50) e máximo de barras (meta 12)."]
+          ]}
+        };
+
+        const DRY_FIRE = {
+          1: ["Tiro seco: Empunhadura e saque", "1) Empunhadura e gatilho sem mover a mira — 30 reps (Par: mira imóvel)\n2) Saque até a visada — 20 reps (Par 1,8 s)\n3) Saque + 1 acionamento — 15 reps (Par 2,0 s)"],
+          2: ["Tiro seco: Recargas", "1) Recarga de emergência — 15 reps (Par 2,5 s)\n2) Recarga tática — 10 reps (Par 3,5 s)\n3) Saque + acionamento + recarga + acionamento — 10 reps (Par 4,5 s)"],
+          3: ["Tiro seco: Panes", "1) Pane simples (nega) — 15 reps (Par 1,8 s)\n2) Chaminé — 10 reps (Par 2,0 s)\n3) Dupla alimentação — 10 reps (Par 6 s)"],
+          4: ["Tiro seco: Uma mão", "1) Só mão forte — 20 reps\n2) Só mão de apoio — 20 reps\n3) Pane com uma mão — 8 reps"],
+          5: ["Tiro seco: Transição e barricada", "1) Transição entre 3 alvos — 15 reps (Par 3,0 s)\n2) Barricada — 12 reps\n3) Deslocamento com dedo fora do gatilho — 12 reps"],
+          0: ["Visualização e revisão (sem arma)", "10 min de visualização mental e revisão dos tempos da semana, sem arma."]
+        };
+
+        const LIVE_FIRE = [
+          { title: "Prático Sem. 1: Fundamentos (50 mun.)", detail: "Teste a frio (10 mun.), Saque + 1 (6 mun.), Duplas (12 mun.), Cadência (10 mun.), Uma mão (12 mun.)." },
+          { title: "Prático Sem. 2: Recargas (50 mun.)", detail: "Teste a frio (5 mun.), Emergência (16 mun.), Tática (12 mun.), Saque+2+recarga+2 (12 mun.), Precisão (5 mun.)." },
+          { title: "Prático Sem. 3: Panes (50 mun.)", detail: "2 carregadores com inerte (16 mun.), Chaminé (12 mun.), Dupla alimentação (12 mun.), Precisão (10 mun.)." },
+          { title: "Prático Sem. 4: Avaliação (50 mun.)", detail: "Teste a frio (5 mun.), Saque+2 (10 mun.), 2+recarga+2 (16 mun.), Uma mão (10 mun.), Sequência no timer (9 mun.)." }
+        ];
+
+        const GOSPEL_LINKS = [
+          { label: "Vem, e Segue-Me (Novo Testamento 2027)", url: "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-new-testament-2027?lang=por" },
+          { label: "Livro de Mórmon (1 Néfi)", url: "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/1?lang=por" },
+          { label: "Conferência Geral", url: "https://www.churchofjesuschrist.org/study/general-conference?lang=por" },
+          { label: "Revista Força dos Jovens", url: "https://www.churchofjesuschrist.org/study/magazines/for-the-strength-of-youth?lang=por" }
+        ];
+
+        const GOSPEL_WEEK1 = {
+          "2027-01-04": "Vem, e Segue-Me: Introdução ao NT e contexto de Mateus 1. Livro de Mórmon: 1 Néfi 1.",
+          "2027-01-05": "Vem, e Segue-Me: Lucas 1:1-25. Livro de Mórmon: 1 Néfi 2.",
+          "2027-01-06": "Vem, e Segue-Me: Lucas 1:26-38. Livro de Mórmon: 1 Néfi 3.",
+          "2027-01-07": "Vem, e Segue-Me: Lucas 1:39-56. Livro de Mórmon: 1 Néfi 4.",
+          "2027-01-08": "Vem, e Segue-Me: Mateus 1:18-25. Livro de Mórmon: 1 Néfi 5.",
+          "2027-01-09": "Vem, e Segue-Me: Revisão Mateus 1 e Lucas 1. Livro de Mórmon: 1 Néfi 6.",
+          "2027-01-10": "Vem, e Segue-Me: Partilha em família/aula. Livro de Mórmon: 1 Néfi 7."
+        };
+
+        function formatISO(d) {
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+
+        function getDayData(index) {
+          const d = new Date(START_DATE);
+          d.setDate(START_DATE.getDate() + index);
+          const iso = formatISO(d);
+          const dow = d.getDay();
+          const dom = d.getDate();
+          const weekIdx = Math.floor(index / 7);
+          const isWorkday = dow >= 1 && dow <= 5;
+          const wData = WORKOUTS[Math.min(weekIdx, 8)];
+          const [fitTitle, fitDetail] = wData.days[dow];
+
+          const tasks = [
+            { id: `${iso}-fam-am`, time: "05:30", cat: "fam", badge: "Família", title: "Oração em família + Atividade física juntos", summary: "Rotina matinal fixa em família", detail: "Oração em família seguida de atividade física leve em conjunto." },
+            { id: `${iso}-fit`, time: "06:00", cat: "fit", badge: "Físico", title: fitTitle, summary: wData.phase, detail: fitDetail }
+          ];
+
+          if (isWorkday) {
+            tasks.push(
+              { id: `${iso}-work-1`, time: "08:00", cat: "work", badge: "Trabalho", title: "Expediente administrativo (Manhã)", summary: "08:00 às 12:00", detail: "Expediente administrativo regular." },
+              { id: `${iso}-work-2`, time: "13:30", cat: "work", badge: "Trabalho", title: "Expediente administrativo (Tarde)", summary: "13:30 às 17:30", detail: "Expediente administrativo regular." }
+            );
+          }
+
+          if (dow === 6) {
+            const nthSat = Math.ceil(dom / 7);
+            const isTemple = nthSat === 2 || nthSat === 4;
+            tasks.push({
+              id: `${iso}-marmitas`, time: "09:00", cat: "fam", badge: "Família",
+              title: isTemple ? "Marmitas da semana + Templo" : "Marmitas da semana (manhã)",
+              summary: `${nthSat}º sábado do mês`,
+              detail: isTemple ? "Preparar marmitas e frequência ao Templo." : "Preparar marmitas da semana."
+            });
+          }
+
+          if (dow === 0) {
+            const nthSun = Math.ceil(dom / 7);
+            tasks.push({
+              id: `${iso}-sun-church`, time: "09:00", cat: "gos", badge: "Evangelho",
+              title: nthSun === 1 ? "Jejum, Testemunho e Ministração" : (nthSun === 3 ? "Ministração às famílias" : "Reuniões dominicais"),
+              summary: `${nthSun}º domingo do mês`,
+              detail: "Atividades dominicais e preparação para os jovens.",
+              links: GOSPEL_LINKS
+            });
+          }
+
+          if (isWorkday) {
+            const [stTitle, stDetail] = DRY_FIRE[dow];
+            tasks.push({
+              id: `${iso}-shoot`, time: "18:00", cat: "shoot", badge: "Tiro", title: stTitle, summary: "Treino seco diário",
+              safety: "SEGURANÇA: arma descarregada e conferida, sem munição real no cômodo.", detail: stDetail
+            });
+          } else if (dow === 6) {
+            const live = LIVE_FIRE[weekIdx % 4];
+            tasks.push({
+              id: `${iso}-shoot`, time: "15:00", cat: "shoot", badge: "Tiro", title: live.title, summary: "50 munições máx.",
+              safety: "SEGURANÇA: siga rigorosamente as normas do estande.", detail: live.detail
+            });
+          } else {
+            const [stTitle, stDetail] = DRY_FIRE[0];
+            tasks.push({ id: `${iso}-shoot`, time: "16:30", cat: "shoot", badge: "Tiro", title: stTitle, summary: "Revisão sem arma", detail: stDetail });
+          }
+
+          if (dow === 2 || dow === 4 || dow === 0) {
+            tasks.push({ id: `${iso}-read`, time: "18:30", cat: "free", badge: "Leitura", title: "Tempo de leitura (3x/semana)", summary: "30–40 min", detail: "Leitura pessoal (terça, quinta e domingo)." });
+          }
+
+          tasks.push({ id: `${iso}-free`, time: "19:15", cat: "free", badge: "Livre", title: "Tempo livre", summary: "Descanso ou hobby", detail: "Tempo livre diário." });
+
+          const famTitle = dom === 1 ? "Dízimo das primícias + Rotina" : (dow === 1 ? "Noite Familiar" : (dow === 5 ? "Noite do Casal" : "História da Família / Rotina"));
+          tasks.push({ id: `${iso}-fam-pm`, time: "20:00", cat: "fam", badge: "Família", title: famTitle, summary: "Compromisso noturno", detail: "Estudo das escrituras em família + oração." });
+
+          tasks.push({
+            id: `${iso}-gos`, time: "20:45", cat: "gos", badge: "Evangelho",
+            title: "Estudo das escrituras (Vem, e Segue-Me)", summary: "NT + Livro de Mórmon + Jovens",
+            detail: GOSPEL_WEEK1[iso] || "Estudo diário dos 4 pilares do Evangelho.", links: GOSPEL_LINKS
+          });
+
+          return { d, iso, phase: wData.phase, tasks };
+        }
+
+        let currentIndex = 0;
+        let currentFilter = "all";
+        let doneMap = {};
+
+        try {
+          const raw = window.localStorage.getItem("planner_2027_done");
+          if (raw) doneMap = JSON.parse(raw) || {};
+        } catch (_) { doneMap = {}; }
+
+        function saveDone() {
+          try { window.localStorage.setItem("planner_2027_done", JSON.stringify(doneMap)); } catch (_) {}
+        }
+
+        function openModal(task) {
+          document.getElementById("modalMeta").innerHTML = `<span class="time">${task.time}</span><span class="badge b-${task.cat}">${task.badge}</span>`;
+          document.getElementById("modalTitle").textContent = task.title;
+          document.getElementById("modalDetail").textContent = task.detail;
+          document.getElementById("modalSafety").innerHTML = task.safety ? `<div class="safety-box">${task.safety}</div>` : "";
+          const linksEl = document.getElementById("modalLinks");
+          linksEl.innerHTML = "";
+          (task.links || []).forEach(l => {
+            const a = document.createElement("a");
+            a.className = "ext-link";
+            a.href = l.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = l.label;
+            linksEl.appendChild(a);
+          });
+          document.getElementById("modalBackdrop").classList.add("open");
+        }
+
+        function render() {
+          const day = getDayData(currentIndex);
+          document.getElementById("dateTitle").textContent = `${WEEKDAYS[day.d.getDay()]}, ${day.d.getDate()} ${MONTHS[day.d.getMonth()]} ${day.d.getFullYear()}`;
+          document.getElementById("dateSub").textContent = `Dia ${currentIndex + 1}/${TOTAL_DAYS} • ${day.phase}`;
+          document.getElementById("prevBtn").disabled = currentIndex === 0;
+          document.getElementById("nextBtn").disabled = currentIndex === TOTAL_DAYS - 1;
+
+          const doneCount = day.tasks.filter(t => doneMap[t.id]).length;
+          const pct = day.tasks.length ? Math.round((doneCount / day.tasks.length) * 100) : 0;
+          document.getElementById("progressFill").style.width = `${pct}%`;
+          document.getElementById("progressText").textContent = `${doneCount}/${day.tasks.length} feito`;
+
+          const filtered = currentFilter === "all" ? day.tasks : day.tasks.filter(t => t.cat === currentFilter);
+          listEl.innerHTML = "";
+          if (!filtered.length) {
+            listEl.innerHTML = `<div class="empty">Nenhuma tarefa neste filtro para hoje.</div>`;
+            return;
+          }
+
+          filtered.forEach(task => {
+            const isDone = !!doneMap[task.id];
+            const card = document.createElement("div");
+            card.className = `card${isDone ? " done" : ""}`;
+
+            const checkBtn = document.createElement("button");
+            checkBtn.className = "check-btn";
+            checkBtn.textContent = isDone ? "✓" : "";
+            checkBtn.addEventListener("click", e => {
+              e.stopPropagation();
+              doneMap[task.id] = !doneMap[task.id];
+              saveDone();
+              render();
+            });
+
+            const body = document.createElement("div");
+            body.className = "card-body";
+            body.innerHTML = `<div class="card-meta"><span class="time">${task.time}</span><span class="badge b-${task.cat}">${task.badge}</span></div><p class="card-title">${task.title}</p><p class="card-summary">${task.summary}</p>`;
+            body.addEventListener("click", () => openModal(task));
+
+            card.appendChild(checkBtn);
+            card.appendChild(body);
+            listEl.appendChild(card);
+          });
+        }
+
+        document.getElementById("modalClose").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
+        document.getElementById("modalBackdrop").addEventListener("click", e => { if (e.target.id === "modalBackdrop") e.target.classList.remove("open"); });
+        document.getElementById("prevBtn").addEventListener("click", () => { if (currentIndex > 0) { currentIndex--; render(); } });
+        document.getElementById("nextBtn").addEventListener("click", () => { if (currentIndex < TOTAL_DAYS - 1) { currentIndex++; render(); } });
+
+        let sx = 0, sy = 0;
+        const swipeArea = document.getElementById("swipeArea");
+        swipeArea.addEventListener("touchstart", e => { sx = e.changedTouches[0].screenX; sy = e.changedTouches[0].screenY; }, { passive: true });
+        swipeArea.addEventListener("touchend", e => {
+          const dx = e.changedTouches[0].screenX - sx;
+          const dy = e.changedTouches[0].screenY - sy;
+          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0 && currentIndex < TOTAL_DAYS - 1) { currentIndex++; render(); }
+            else if (dx > 0 && currentIndex > 0) { currentIndex--; render(); }
+          }
+        }, { passive: true });
+
+        document.getElementById("filters").addEventListener("click", e => {
+          const btn = e.target.closest(".chip");
+          if (!btn) return;
+          document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.cat;
+          render();
+        });
+
+        const jumpTo = dateObj => {
+          const diff = Math.floor((dateObj - START_DATE) / 86400000);
+          currentIndex = Math.max(0, Math.min(TOTAL_DAYS - 1, diff));
+          render();
+        };
+        document.getElementById("goStartBtn").addEventListener("click", () => jumpTo(START_DATE));
+        document.getElementById("goTodayBtn").addEventListener("click", () => { const t = new Date(); t.setHours(0,0,0,0); jumpTo(t); });
+        document.getElementById("goTestBtn").addEventListener("click", () => jumpTo(new Date(2027, 1, 27)));
+
+        const initToday = new Date();
+        initToday.setHours(0,0,0,0);
+        const diffInit = Math.floor((initToday - START_DATE) / 86400000
